@@ -1,0 +1,270 @@
+---
+import Base from '../../layouts/Base.astro';
+import Formula from '../../components/Formula.astro';
+import { SITE } from '../../data/site';
+
+const guideLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: '10 errori di Excel che bloccano il lavoro',
+  description:
+    'I dieci errori più frequenti in Excel e Fogli Google, con causa e soluzione: #N/D, #RIF!, #VALORE!, #DIV/0!, riferimenti assoluti, separatori, celle unite.',
+  inLanguage: 'it-IT',
+  datePublished: '2026-12-10',
+  dateModified: '2026-12-10',
+  author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': new URL('/guide/errori-comuni-excel/', SITE.url).href },
+};
+
+const errori = [
+  { id: 'nd', titolo: '#N/D: il valore non c’è' },
+  { id: 'rif', titolo: '#RIF!: il riferimento non esiste più' },
+  { id: 'valore', titolo: '#VALORE!: il tipo di dato non va bene' },
+  { id: 'div0', titolo: '#DIV/0!: divisione per zero' },
+  { id: 'riferimenti', titolo: 'Riferimenti relativi e assoluti' },
+  { id: 'punto-virgola', titolo: 'Virgola o punto e virgola' },
+  { id: 'decimale', titolo: 'Separatore decimale sbagliato' },
+  { id: 'testo', titolo: 'Numeri salvati come testo' },
+  { id: 'celle-unite', titolo: 'Celle unite' },
+  { id: 'formato', titolo: 'La formattazione che nasconde i valori' },
+];
+---
+
+<Base
+  title="10 errori di Excel e come risolverli"
+  description="I dieci errori più frequenti in Excel e Fogli Google: #N/D, #RIF!, #VALORE!, #DIV/0!, riferimenti assoluti, separatori e celle unite. Con la soluzione."
+  ogType="article"
+  breadcrumb={[{ nome: 'Errori comuni', path: '/guide/errori-comuni-excel/' }]}
+  jsonLd={[guideLd]}
+>
+  <div class="contenuto pt-6">
+    <nav aria-label="Percorso">
+      <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-tenue">
+        <li><a href="/">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><span aria-current="page">Guide</span></li>
+      </ol>
+    </nav>
+
+    <article class="mt-6">
+      <header class="border-b border-riga pb-6">
+        <p class="etichetta">Guida</p>
+        <h1 class="mt-2">10 errori di Excel che bloccano il lavoro</h1>
+        <p class="mt-3 text-lg">
+          Quattro messaggi di errore, sei problemi che non danno errore ma falsano i numeri. Per ognuno: cosa vuol dire,
+          da dove arriva e come si risolve.
+        </p>
+      </header>
+
+      <nav aria-labelledby="indice" class="mt-6 border border-riga p-4">
+        <h2 id="indice" class="etichetta">In questa guida</h2>
+        <ol class="mt-2 space-y-1 text-sm">
+          {
+            errori.map((errore, indice) => (
+              <li>
+                <a href={`#${errore.id}`}>
+                  {indice + 1}. {errore.titolo}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+
+      <section id="nd" aria-labelledby="nd-titolo" class="mt-10">
+        <h2 id="nd-titolo">1. #N/D: il valore non c’è</h2>
+        <p class="mt-2">
+          <strong>Cosa vedi.</strong> La cella mostra <code>#N/D</code>. Compare con CERCA.VERT, CERCA.X, CONFRONTA e con
+          le funzioni di ricerca in generale.
+        </p>
+        <p class="mt-2">
+          <strong>Perché succede.</strong> Il valore cercato non esiste nella colonna, oppure esiste in una forma
+          diversa: con uno spazio in più, con un apostrofo davanti, come numero dove l’elenco ha testo. È anche possibile
+          che la ricerca parta dalla colonna sbagliata: CERCA.VERT guarda solo la prima colonna dell’intervallo.
+        </p>
+        <p class="mt-2">
+          <strong>Come si risolve.</strong> Controlla prima se il valore c’è davvero. Poi verifica il tipo:
+          <code>=VAL.NUMERO(A2)</code> dà FALSO se la cella è testo. Pulisci con ANNULLA.SPAZI. Infine metti la formula
+          dentro SE.ERRORE per avere un messaggio leggibile al posto del codice.
+        </p>
+        <Formula
+          codice={'=SE.ERRORE(CERCA.VERT(A2;Listino!A:C;3;FALSO);"codice non in listino")'}
+          etichetta="Ricerca protetta"
+        />
+      </section>
+
+      <section id="rif" aria-labelledby="rif-titolo" class="mt-10">
+        <h2 id="rif-titolo">2. #RIF!: il riferimento non esiste più</h2>
+        <p class="mt-2">
+          <strong>Cosa vedi.</strong> <code>#RIF!</code> nella cella. Il file non è rotto: è rotta la formula.
+        </p>
+        <p class="mt-2">
+          <strong>Perché succede.</strong> La formula punta a una cella o a un foglio che hai cancellato, oppure a righe
+          eliminate dopo aver scritto la formula. Succede spesso dopo aver cancellato un foglio di appoggio.
+        </p>
+        <p class="mt-2">
+          <strong>Come si risolve.</strong> Seleziona la cella e guarda la barra della formula: dove c’è il riferimento
+          rotto Excel mostra <code>#RIF!</code>. Riscrivi il riferimento giusto o ripristina le righe con Annulla
+          (Ctrl+Z). Se cancelli un foglio usato da altre formule, prima copia i valori.
+        </p>
+      </section>
+
+      <section id="valore" aria-labelledby="valore-titolo" class="mt-10">
+        <h2 id="valore-titolo">3. #VALORE!: il tipo di dato non va bene</h2>
+        <p class="mt-2">
+          <strong>Cosa vedi.</strong> <code>#VALORE!</code> al posto del risultato.
+        </p>
+        <p class="mt-2">
+          <strong>Perché succede.</strong> La formula riceve un testo dove serve un numero, oppure due intervalli di
+          dimensioni diverse. Un caso classico: <code>=SOMMA(A1:A5;"totale")</code>, dove la parola totale non si può
+          sommare. Un altro: SOMMA.PIÙ.SE con un intervallo da 5 righe e uno da 6.
+        </p>
+        <p class="mt-2">
+          <strong>Come si risolve.</strong> Togli il testo dalla formula e mettilo in un’etichetta fuori dall’intervallo.
+          Controlla che tutte le celle dell’intervallo siano numeri, non testi importati. E verifica che gli intervalli
+          abbiano la stessa altezza.
+        </p>
+      </section>
+
+      <section id="div0" aria-labelledby="div0-titolo" class="mt-10">
+        <h2 id="div0-titolo">4. #DIV/0!: divisione per zero</h2>
+        <p class="mt-2">
+          <strong>Cosa vedi.</strong> <code>#DIV/0!</code> in una colonna di percentuali o di medie.
+        </p>
+        <p class="mt-2">
+          <strong>Perché succede.</strong> Il divisore è zero o è una cella vuota. Succede con le percentuali quando i
+          pezzi venduti sono zero, e con MEDIA quando l’intervallo non contiene nessun numero.
+        </p>
+        <p class="mt-2">
+          <strong>Come si risolve.</strong> Proteggi il calcolo con SE.ERRORE, oppure decidi prima cosa mostrare quando il
+          divisore è zero. Se la cella deve restare un numero, usa 0; se è una colonna di report, usa un trattino e
+          ricorda che i totali lo ignoreranno.
+        </p>
+        <Formula codice={'=SE.ERRORE(C2/B2;0)'} etichetta="Percentuale protetta" />
+      </section>
+
+      <section id="riferimenti" aria-labelledby="riferimenti-titolo" class="mt-10">
+        <h2 id="riferimenti-titolo">5. Riferimenti relativi e assoluti</h2>
+        <p class="mt-2">
+          <strong>Cosa vedi.</strong> Copi una formula verso il basso e i risultati cambiano di senso: la riga 2 va
+          bene, la riga 3 legge la cella sbagliata.
+        </p>
+        <p class="mt-2">
+          <strong>Perché succede.</strong> Un riferimento come <code>B2</code> è relativo: copiando la formula giù di una
+          riga diventa <code>B3</code>. Se il totale da confrontare sta sempre in <code>B8</code>, copiando la formula
+          <code>=B2/B8</code> ottieni <code>=B3/B9</code>, dove B9 è vuota.
+        </p>
+        <p class="mt-2">
+          <strong>Come si risolve.</strong> Blocca la parte che non deve muoversi con il simbolo del dollaro: una
+          percentuale sul totale si scrive <code>=B2/$B$8</code>. Il tasto F4 cambia i riferimenti in fretta:
+          <code>B8</code>, <code>$B$8</code>, <code>B$8</code>, <code>$B8</code>.
+        </p>
+        <Formula codice={'=B2/$B$8'} etichetta="Percentuale sul totale" />
+      </section>
+
+      <section id="punto-virgola" aria-labelledby="punto-virgola-titolo" class="mt-10">
+        <h2 id="punto-virgola-titolo">6. Virgola o punto e virgola</h2>
+        <p class="mt-2">
+          <strong>Cosa vedi.</strong> Excel rifiuta la formula e segnala un errore di sintassi, oppure la apre come
+          testo.
+        </p>
+        <p class="mt-2">
+          <strong>Perché succede.</strong> Il separatore tra gli argomenti dipende dalla lingua del programma. In Excel
+          italiano è il punto e virgola, in quello inglese la virgola. Una formula copiata da un sito inglese, con
+          <code>IF(A1&gt;10,"sì","no")</code>, in Excel italiano non funziona.
+        </p>
+        <p class="mt-2">
+          <strong>Come si risolve.</strong> Traduci nome della funzione e separatori: <code>=SE(A1&gt;10;"sì";"no")</code>.
+          Nei Fogli Google vale la lingua impostata nel foglio: con l’italiano usa il punto e virgola, con l’inglese la
+          virgola, anche se i nomi restano in inglese.
+        </p>
+      </section>
+
+      <section id="decimale" aria-labelledby="decimale-titolo" class="mt-10">
+        <h2 id="decimale-titolo">7. Separatore decimale sbagliato</h2>
+        <p class="mt-2">
+          <strong>Cosa vedi.</strong> Un importo di 1.234,56 diventa 1,23456 oppure 123456. La formattazione si rifiuta
+          di applicarsi.
+        </p>
+        <p class="mt-2">
+          <strong>Perché succede.</strong> In italiano la virgola separa i decimali e il punto le migliaia; in inglese è
+          il contrario. I file CSV esportati da sistemi stranieri usano il punto decimale, e l’importazione lo legge come
+          separatore di migliaia.
+        </p>
+        <p class="mt-2">
+          <strong>Come si risolve.</strong> All’importazione scegli come separatore decimale il punto, poi formatta le
+          celle come numero con la virgola. Se i dati sono già dentro e sono testo, usa Dati, Testo in colonne e indica
+          il separatore corretto.
+        </p>
+      </section>
+
+      <section id="testo" aria-labelledby="testo-titolo" class="mt-10">
+        <h2 id="testo-titolo">8. Numeri salvati come testo</h2>
+        <p class="mt-2">
+          <strong>Cosa vedi.</strong> SOMMA dà un totale più basso del previsto, oppure 0. I numeri sono allineati a
+          sinistra nella cella invece che a destra.
+        </p>
+        <p class="mt-2">
+          <strong>Perché succede.</strong> I numeri arrivano da un CSV, da un altro programma o da un copia e incolla con
+          l’apostrofo davanti. Per Excel sono testo: li conta come caratteri e li ignora nei calcoli.
+        </p>
+        <p class="mt-2">
+          <strong>Come si risolve.</strong> Controlla con <code>=VAL.NUMERO(A2)</code>: FALSO vuol dire testo. Poi
+          seleziona la colonna, Dati, Testo in colonne, Fine, oppure moltiplica per 1 con
+          <code>=A2*1</code>. L’apostrofo iniziale si toglie solo riscrivendo la cella o sostituendolo con SOSTITUISCI.
+        </p>
+      </section>
+
+      <section id="celle-unite" aria-labelledby="celle-unite-titolo" class="mt-10">
+        <h2 id="celle-unite-titolo">9. Celle unite</h2>
+        <p class="mt-2">
+          <strong>Cosa vedi.</strong> Un ordinamento dà errore, un filtro non funziona, SOMMA conta meno righe del
+          previsto.
+        </p>
+        <p class="mt-2">
+          <strong>Perché succede.</strong> In un intervallo di celle unite il valore sta solo nella cella in alto a
+          sinistra. Excel non può ordinare, filtrare o sommare le altre: per lui sono vuote.
+        </p>
+        <p class="mt-2">
+          <strong>Come si risolve.</strong> Non unire le celle dei dati. Se ti serve solo l’aspetto centrato, seleziona
+          le celle e usa Formato celle, Allineamento, Centro su selezione: il testo sembra centrato senza creare
+          un’unione. Per i titoli, unisci al massimo una riga sopra la tabella.
+        </p>
+      </section>
+
+      <section id="formato" aria-labelledby="formato-titolo" class="mt-10">
+        <h2 id="formato-titolo">10. La formattazione che nasconde i valori</h2>
+        <p class="mt-2">
+          <strong>Cosa vedi.</strong> Due celle sembrano uguali, ma il totale è diverso. Oppure una cella appare vuota e
+          la somma la conta lo stesso.
+        </p>
+        <p class="mt-2">
+          <strong>Perché succede.</strong> Il formato celle cambia solo quello che vedi, non il valore sotto. Un numero
+          con due decimali mostrati può valere 24,8671, e il totale usa 24,8671. Un formato con carattere bianco su
+          sfondo bianco rende la cella invisibile ma non vuota.
+        </p>
+        <p class="mt-2">
+          <strong>Come si risolve.</strong> Guarda la barra della formula per il valore vero. Seleziona l’intervallo e
+          riporta il formato a Generale per vedere i numeri come sono. Per controllare le formule, CTRL+` le mostra al
+          posto dei risultati.
+        </p>
+      </section>
+
+      <section class="mt-12 border-t border-riga pt-6" aria-labelledby="riepilogo">
+        <h2 id="riepilogo">Riepilogo in trenta secondi</h2>
+        <ul class="mt-3 list-disc space-y-1 pl-5">
+          <li>Prima di correggere la formula, controlla i dati: testo, spazi, date come testo.</li>
+          <li>I riferimenti che non devono muoversi vanno bloccati con $.</li>
+          <li>Il separatore segue la lingua del programma, non il sito da cui hai copiato.</li>
+          <li>Le celle unite e la formattazione falsano i calcoli senza mostrare errori.</li>
+        </ul>
+        <p class="mt-4">
+          Per il comportamento di una singola funzione, parti da <a href="/formule/">elenco delle formule</a>. Se il
+          messaggio riguarda una ricerca, leggi <a href="/formule/cerca.vert/">CERCA.VERT</a> e
+          <a href="/formule/se.errore/">SE.ERRORE</a>.
+        </p>
+      </section>
+    </article>
+  </div>
+</Base>
