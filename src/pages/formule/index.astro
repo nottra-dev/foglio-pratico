@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro';
+import { categorie, funzioni } from '../../data/funzioni';
+import { SITE } from '../../data/site';
+
+const collectionLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Tutte le formule di Excel e Fogli Google',
+  description:
+    'Elenco delle funzioni di Excel e Fogli Google spiegate in italiano, divise per categoria, con la sintassi in una riga.',
+  inLanguage: 'it-IT',
+  url: new URL('/formule/', SITE.url).href,
+};
+---
+
+<Base
+  title="Tutte le formule di Excel e Fogli Google"
+  description="Elenco delle funzioni di Excel e Fogli Google in italiano: ricerca e testo, condizioni, date, matematica, testi e riferimenti. Sintassi in una riga."
+  breadcrumb={[{ nome: 'Formule', path: '/formule/' }]}
+  jsonLd={[collectionLd]}
+>
+  <div class="contenuto pt-6">
+    <nav aria-label="Percorso">
+      <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-tenue">
+        <li><a href="/">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><span aria-current="page">Formule</span></li>
+      </ol>
+    </nav>
+
+    <header class="mt-6 border-b border-riga pb-6">
+      <h1>Tutte le formule</h1>
+      <p class="mt-3 text-lg text-tenue">
+        {funzioni.length} funzioni di Excel e Fogli Google, ognuna con sintassi, esempio e risultato. I nomi sono
+        quelli di Excel italiano; accanto trovi il nome inglese.
+      </p>
+    </header>
+
+    <form role="search" action="/formule/" method="get" class="mt-6" data-ricerca>
+      <label for="cerca" class="block text-sm font-semibold">Cerca una funzione</label>
+      <input
+        id="cerca"
+        name="q"
+        type="search"
+        data-filtro
+        autocomplete="off"
+        placeholder="Per esempio: cerca, somma, data"
+        class="mt-2 w-full border border-riga bg-carta px-3 py-2 text-base"
+      />
+      <p class="mt-2 text-sm text-tenue" data-filtro-conteggio aria-live="polite"></p>
+    </form>
+
+    <p class="mt-4 text-sm" data-filtro-vuoto hidden>
+      Nessuna funzione trovata. Prova con un nome come <em>somma</em> o <em>cerca</em>.
+    </p>
+
+    {
+      categorie.map((categoria) => (
+        <section id={categoria.slug} aria-labelledby={`titolo-${categoria.slug}`} class="mt-10 scroll-mt-4">
+          <h2 id={`titolo-${categoria.slug}`}>{categoria.nome}</h2>
+          <p class="mt-1 text-sm text-tenue">{categoria.descrizione}</p>
+          {categoria.funzioni.length === 0 ? (
+            <p class="mt-4 border border-riga p-4 text-sm text-tenue">
+              Le prime funzioni di questa categoria sono in preparazione.
+            </p>
+          ) : (
+            <ul class="mt-4 divide-y divide-riga border-y border-riga">
+              {categoria.funzioni.map((funzione) => (
+                <li class="py-3" data-filtro-voce data-cerca={`${funzione.nome} ${funzione.nomeInglese} ${funzione.inBreve}`}>
+                  <h3 class="text-lg">
+                    <a href={`/formule/${funzione.slug}/`} class="no-underline hover:underline">
+                      {funzione.nome}
+                    </a>
+                    <span class="ml-2 align-middle font-sans text-xs font-normal text-tenue">
+                      {funzione.nomeInglese}
+                    </span>
+                  </h3>
+                  <p class="mt-1 text-sm text-tenue">{funzione.inBreve}</p>
+                  <p class="mt-2 break-words font-mono text-xs">{funzione.sintassi}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))
+    }
+
+    <section class="mt-12 border-t border-riga pt-6">
+      <h2>Da dove iniziare</h2>
+      <p class="mt-2">
+        Se le formule ti danno un messaggio di errore, parti dalla guida
+        <a href="/guide/errori-comuni-excel/"> ai 10 errori più comuni</a>: spiega cosa significa ogni codice e come
+        uscirne.
+      </p>
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import { categorie, funzioni, piuUsate } from '../data/funzioni';
+import { SITE } from '../data/site';
+
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url,
+  inLanguage: 'it-IT',
+  description: SITE.description,
+};
+---
+
+<Base
+  title="Foglio Pratico: formule di Excel e Fogli Google in italiano"
+  description="Formule di Excel e Fogli Google spiegate in italiano: sintassi esatta, esempi con risultato, errori tipici e differenze tra i due programmi."
+  jsonLd={[websiteLd]}
+>
+  <div class="contenuto pt-10">
+    <h1>Formule di Excel e Fogli Google, spiegate in italiano.</h1>
+    <p class="mt-4 text-lg">
+      Una funzione per pagina: cosa fa, la sintassi esatta, un esempio con il risultato, gli errori tipici e cosa cambia
+      tra Excel e Fogli Google. Il testo è pronto da copiare.
+    </p>
+    <p class="mt-3 text-tenue">
+      Serve a chi usa Excel ogni giorno senza essere un programmatore: impiegati, studenti, piccoli uffici. Niente
+      premesse, solo quello che ti serve per chiudere il lavoro.
+    </p>
+
+    <form role="search" action="/formule/" method="get" class="mt-8">
+      <label for="cerca-home" class="block text-sm font-semibold">Cerca una formula</label>
+      <div class="mt-2 flex flex-col gap-2 sm:flex-row">
+        <input
+          id="cerca-home"
+          name="q"
+          type="search"
+          autocomplete="off"
+          placeholder="cerca.vert, somma.se, annulla spazi…"
+          class="w-full border border-riga bg-carta px-3 py-2 text-base"
+        />
+        <button type="submit" class="border border-verde bg-verde px-4 py-2 text-sm font-semibold text-carta">
+          Cerca
+        </button>
+      </div>
+      <p class="mt-2 text-sm text-tenue">
+        La ricerca apre l’elenco completo, con {funzioni.length} funzioni.
+      </p>
+    </form>
+  </div>
+
+  <section aria-labelledby="usate" class="contenuto mt-12">
+    <h2 id="usate">Le 6 formule più usate</h2>
+    <p class="mt-2 text-tenue">Quelle che tornano ogni settimana: totali, conteggi, ricerche e arrotondamenti.</p>
+    <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+      {
+        piuUsate.map((funzione) => (
+          <li class="scheda">
+            <h3 class="font-mono text-lg">{funzione.nome}</h3>
+            <p class="mt-2 text-sm text-tenue">{funzione.inBreve}</p>
+            <p class="mt-3 break-words font-mono text-xs">{funzione.sintassi}</p>
+            <p class="mt-3 text-sm">
+              <a href={`/formule/${funzione.slug}/`}>Come funziona {funzione.nome}</a>
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="categorie" class="contenuto mt-12">
+    <h2 id="categorie">Formule per categoria</h2>
+    <ul class="mt-4 divide-y divide-riga border-y border-riga">
+      {
+        categorie.map((categoria) => (
+          <li class="py-4">
+            <h3 class="text-lg">
+              <a href={`/formule/#${categoria.slug}`} class="no-underline hover:underline">
+                {categoria.nome}
+              </a>
+            </h3>
+            <p class="mt-1 text-sm text-tenue">{categoria.descrizione}</p>
+            <p class="mt-2 text-xs text-tenue">
+              {categoria.funzioni.map((f) => f.nome).join(' · ')}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="contenuto mt-12" aria-labelledby="guida">
+    <h2 id="guida">Quando qualcosa non torna</h2>
+    <p class="mt-2">
+      #N/D, #RIF!, #VALORE!, #DIV/0!: i messaggi di Excel hanno tutti un motivo preciso. La guida
+      <a href="/guide/errori-comuni-excel/"> ai 10 errori più comuni</a> spiega causa e soluzione di ognuno, più i
+      problemi che non danno errore ma falsano i numeri.
+    </p>
+    <p class="mt-4 text-sm text-tenue">
+      Vuoi sapere come lavoriamo e come scegliamo gli esempi? Leggi <a href="/chi-siamo/">chi siamo</a>.
+    </p>
+  </section>
+</Base>
