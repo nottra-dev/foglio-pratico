@@ -107,7 +107,8 @@
   thead th {
     background-color: var(--color-carta-scura);
     font-weight: 600;
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
+    overflow-wrap: normal;
   }
 
   tbody th {
