@@ -1,0 +1,30 @@
+{
+  "name": "foglio-pratico",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "links": "node scripts/check-links.mjs",
+    "verifica": "node scripts/verifica.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "verify": "npm run build && npm run links && npm run verifica"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.12",
+    "@astrojs/sitemap": "^3.6.0",
+    "astro": "^5.14.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.5",
+    "@axe-core/playwright": "^4.10.2",
+    "@tailwindcss/vite": "^4.1.13",
+    "lighthouse": "^12.8.2",
+    "playwright": "^1.55.0",
+    "tailwindcss": "^4.1.13",
+    "typescript": "^5.9.2"
+  }
+}
