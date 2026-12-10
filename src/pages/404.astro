@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { piuUsate } from '../data/funzioni';
+---
+
+<Base
+  title="Pagina non trovata (404) | Foglio Pratico"
+  description="La pagina che cerchi non esiste o è stata spostata. Torna alla home o all'elenco delle formule di Excel e Fogli Google, con sintassi ed esempi."
+  noindex={true}
+>
+  <div class="contenuto py-16">
+    <p class="etichetta">Errore 404</p>
+    <h1 class="mt-3">Questa pagina non c’è</h1>
+    <p class="mt-4 text-lg">
+      L’indirizzo è sbagliato o la pagina è stata spostata. Le formule, invece, sono tutte al loro posto.
+    </p>
+
+    <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+      <li><a href="/">Home</a></li>
+      <li><a href="/formule/">Tutte le formule</a></li>
+      <li><a href="/guide/errori-comuni-excel/">10 errori comuni</a></li>
+      <li><a href="/contatti/">Contatti</a></li>
+    </ul>
+
+    <h2 class="mt-12">Le formule più cercate</h2>
+    <ul class="mt-3 divide-y divide-riga border-y border-riga">
+      {
+        piuUsate.map((funzione) => (
+          <li class="py-2">
+            <a href={`/formule/${funzione.slug}/`} class="font-mono text-sm no-underline hover:underline">
+              {funzione.nome}
+            </a>
+            <span class="ml-2 text-xs text-tenue">{funzione.nomeInglese}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>

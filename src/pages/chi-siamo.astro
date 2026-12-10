@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Chi siamo: come lavoriamo | Foglio Pratico"
+  description="Foglio Pratico è un progetto editoriale indipendente sulle formule di Excel e Fogli Google: come scegliamo gli esempi, come li verifichiamo e cosa non facciamo."
+  breadcrumb={[{ nome: 'Chi siamo', path: '/chi-siamo/' }]}
+>
+  <div class="contenuto py-10">
+    <header class="border-b border-riga pb-6">
+      <h1>Chi siamo</h1>
+      <p class="mt-3 text-lg">
+        Foglio Pratico è un progetto editoriale indipendente. Scrive e pubblica guide sulle formule di Excel e Fogli
+        Google, in italiano.
+      </p>
+    </header>
+
+    <section aria-labelledby="perche" class="mt-8">
+      <h2 id="perche">Perché esiste</h2>
+      <p class="mt-3">
+        Chi cerca una funzione di Excel in italiano trova spesso la documentazione ufficiale, che è precisa ma lunga, o
+        video che vanno avanti per venti minuti. Nel mezzo manca una pagina che risponda in trenta secondi: cosa fa la
+        funzione, come si scrive, che risultato dà.
+      </p>
+      <p class="mt-3">Foglio Pratico fa quella pagina, per ogni funzione che pubblichiamo.</p>
+    </section>
+
+    <section aria-labelledby="metodo" class="mt-8">
+      <h2 id="metodo">Come lavoriamo</h2>
+      <ul class="mt-3 list-disc space-y-2 pl-5">
+        <li>
+          Ogni esempio parte da un caso di lavoro reale: spese, ore, elenchi clienti, fatture. Niente esempi astratti
+          con le mele e le pere.
+        </li>
+        <li>
+          Le formule vengono scritte e provate in Excel e in Fogli Google prima della pubblicazione. Se un
+          comportamento cambia in base alla versione, lo diciamo nella pagina.
+        </li>
+        <li>
+          Se una funzione ha un limite, lo scriviamo. Per esempio: CERCA.X non esiste in Excel 2019 e precedenti, e
+          CONCAT nei Fogli Google accetta solo due argomenti.
+        </li>
+        <li>I nomi delle funzioni sono quelli di Excel italiano, con accanto il nome inglese per chi lavora con file stranieri.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="cosa-non" class="mt-8">
+      <h2 id="cosa-non">Cosa non facciamo</h2>
+      <ul class="mt-3 list-disc space-y-2 pl-5">
+        <li>Non pubblichiamo statistiche o percentuali di utilizzo che non possiamo verificare.</li>
+        <li>Non mettiamo recensioni, citazioni o testimonianze inventate.</li>
+        <li>Non scriviamo articoli sponsorizzati da softwarehouse o corsi.</li>
+        <li>Non chiediamo di registrarti per leggere una pagina.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="identita" class="mt-8">
+      <h2 id="identita">Identità editoriale</h2>
+      <p class="mt-3">
+        Il sito firma i contenuti con il nome Foglio Pratico. Per segnalare un errore, proporre una funzione o chiedere
+        una correzione si usa il <a href="/contatti/">modulo dei contatti</a>: è l’unico canale editoriale.
+      </p>
+      <p class="mt-3 text-sm text-tenue">
+        Excel, Microsoft 365 e Google Fogli sono marchi dei rispettivi titolari. Questo sito non è affiliato a Microsoft
+        né a Google.
+      </p>
+    </section>
+  </div>
+</Base>

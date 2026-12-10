@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Cookie | Foglio Pratico"
+  description="Quali cookie usa Foglio Pratico: nessun cookie di profilazione, nessuna analisi statistica. Solo eventuali cookie tecnici del servizio di hosting."
+  breadcrumb={[{ nome: 'Cookie', path: '/cookie/' }]}
+>
+  <div class="contenuto py-10">
+    <header class="border-b border-riga pb-6">
+      <h1>Cookie</h1>
+      <p class="mt-3 text-tenue">Ultimo aggiornamento: 10 dicembre 2026.</p>
+    </header>
+
+    <section aria-labelledby="quali" class="mt-8">
+      <h2 id="quali">Quali cookie usa questo sito</h2>
+      <p class="mt-3">
+        Il sito è composto da pagine statiche. Non usa cookie di profilazione, non usa cookie pubblicitari e non carica
+        strumenti di analisi come Google Analytics.
+      </p>
+      <p class="mt-3">
+        I caratteri tipografici sono quelli di sistema, quindi la visita non invia richieste a server di terzi per i
+        font.
+      </p>
+    </section>
+
+    <section aria-labelledby="tecnici" class="mt-8">
+      <h2 id="tecnici">Cookie tecnici dell’hosting</h2>
+      <p class="mt-3">
+        Il fornitore di hosting può impostare cookie tecnici necessari alla sicurezza e alla distribuzione delle pagine,
+        per esempio per distinguere il traffico automatico da quello umano. Questi cookie non profilano e non si usano
+        per pubblicità.
+      </p>
+    </section>
+
+    <section aria-labelledby="consenso" class="mt-8">
+      <h2 id="consenso">Perché non trovi il banner</h2>
+      <p class="mt-3">
+        Il banner di consenso serve per cookie di profilazione e strumenti di terze parti. Qui non ce ne sono: per
+        questo il sito non mostra un banner. Se in futuro aggiungeremo strumenti di analisi, aggiorneremo questa pagina e
+        chiederemo il consenso prima di attivarli.
+      </p>
+    </section>
+
+    <section aria-labelledby="gestire" class="mt-8">
+      <h2 id="gestire">Come gestire i cookie</h2>
+      <p class="mt-3">
+        Puoi cancellare o bloccare i cookie dalle impostazioni del browser. Il blocco dei cookie tecnici può impedire il
+        caricamento corretto di alcune pagine. Le istruzioni sono nelle impostazioni di Chrome, Firefox, Safari ed Edge,
+        alla voce Privacy.
+      </p>
+    </section>
+  </div>
+</Base>
