@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+
+const endpoint = import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT ?? '';
+const invioAttivo = endpoint.length > 0;
+---
+
+<Base
+  title="Contatti | Foglio Pratico"
+  description="Scrivi a Foglio Pratico per segnalare un errore in una formula, chiedere una correzione o proporre una guida. Il recapito è il modulo dei contatti."
+  breadcrumb={[{ nome: 'Contatti', path: '/contatti/' }]}
+>
+  <div class="contenuto py-10">
+    <header class="border-b border-riga pb-6">
+      <h1>Contatti</h1>
+      <p class="mt-3 text-lg">
+        Il modo per scriverci è il modulo di questa pagina. Non pubblichiamo indirizzi email personali: le richieste
+        passano tutte da qui, con l’identità editoriale Foglio Pratico.
+      </p>
+    </header>
+
+    <section aria-labelledby="cosa-scrivere" class="mt-8">
+      <h2 id="cosa-scrivere">Cosa puoi scriverci</h2>
+      <ul class="mt-3 list-disc space-y-2 pl-5">
+        <li>Una formula che dà un risultato diverso da quello scritto nella pagina.</li>
+        <li>Una funzione che vuoi vedere spiegata.</li>
+        <li>Un passaggio poco chiaro o un errore di italiano.</li>
+        <li>Un problema di accessibilità del sito.</li>
+      </ul>
+      <p class="mt-4">
+        Per una segnalazione su una formula servono quattro cose: la funzione, il programma e la versione (per esempio
+        Excel 2021 o Fogli Google), cosa ti aspettavi e cosa ottieni.
+      </p>
+    </section>
+
+    <section aria-labelledby="modulo" class="mt-10">
+      <h2 id="modulo">Modulo dei contatti</h2>
+
+      {
+        !invioAttivo && (
+          <p class="mt-3 border-l-2 border-l-terracotta bg-carta-scura px-4 py-3 text-sm">
+            L’invio del modulo non è ancora attivo: manca il collegamento a un servizio di invio. Il modulo è pronto e
+            si attiva appena quel collegamento è configurato.
+          </p>
+        )
+      }
+
+      <form
+        class="mt-4 space-y-5"
+        action={invioAttivo ? endpoint : undefined}
+        method="post"
+        aria-describedby="nota-modulo"
+      >
+        <div>
+          <label for="nome" class="block text-sm font-semibold">Nome</label>
+          <input
+            id="nome"
+            name="nome"
+            type="text"
+            autocomplete="name"
+            required
+            class="mt-2 w-full border border-riga bg-carta px-3 py-2"
+          />
+        </div>
+
+        <div>
+          <label for="tipo" class="block text-sm font-semibold">Tipo di richiesta</label>
+          <select id="tipo" name="tipo" class="mt-2 w-full border border-riga bg-carta px-3 py-2">
+            <option value="errore">Segnalazione di errore in una formula</option>
+            <option value="correzione">Correzione di testo o italiano</option>
+            <option value="proposta">Proposta di una nuova guida</option>
+            <option value="accessibilita">Problema di accessibilità</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="messaggio" class="block text-sm font-semibold">Messaggio</label>
+          <textarea
+            id="messaggio"
+            name="messaggio"
+            rows="6"
+            required
+            class="mt-2 w-full border border-riga bg-carta px-3 py-2"></textarea>
+        </div>
+
+        <div class="flex items-start gap-3">
+          <input id="privacy-ok" name="privacy" type="checkbox" required class="mt-1 h-4 w-4" />
+          <label for="privacy-ok" class="text-sm">
+            Ho letto l’<a href="/privacy/">informativa privacy</a> e so che i dati si usano solo per rispondere.
+          </label>
+        </div>
+
+        <p id="nota-modulo" class="text-sm text-tenue">
+          {invioAttivo
+            ? 'Dopo l’invio ricevi una conferma dal servizio di invio. Non conserviamo il messaggio per altri usi.'
+            : 'Finché l’invio non è attivo il pulsante resta disattivato: nessun dato viene trasmesso.'}
+        </p>
+
+        <button
+          type="submit"
+          class="border border-verde bg-verde px-5 py-2 text-sm font-semibold text-carta disabled:cursor-not-allowed disabled:border-riga disabled:bg-carta-scura disabled:text-tenue"
+          disabled={!invioAttivo}
+        >
+          Invia il messaggio
+        </button>
+      </form>
+    </section>
+
+    <section aria-labelledby="tempi" class="mt-10 border-t border-riga pt-6">
+      <h2 id="tempi">Tempi di risposta</h2>
+      <p class="mt-3">
+        Le segnalazioni su formule errate hanno la priorità: quando ne arriva una, la verifichiamo e correggiamo la
+        pagina. Non c’è un servizio di assistenza su file personali: non possiamo aprire il tuo foglio e sistemarlo.
+      </p>
+    </section>
+  </div>
+</Base>
