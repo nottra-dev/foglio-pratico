@@ -1,0 +1,200 @@
+---
+import '../styles/global.css';
+import { SITE, NAV } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  ogType?: 'website' | 'article';
+  breadcrumb?: { nome: string; path: string }[];
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const { title, description, ogType = 'website', breadcrumb = [], jsonLd = [], noindex = false } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const percorsi = [{ nome: 'Home', path: '/' }, ...breadcrumb];
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: percorsi.map((voce, indice) => ({
+    '@type': 'ListItem',
+    position: indice + 1,
+    name: voce.nome,
+    item: new URL(voce.path, SITE.url).href,
+  })),
+};
+
+const datiStrutturati = [breadcrumbLd, ...jsonLd];
+const percorsoAttuale = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="it" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Guide di Foglio Pratico" href="/rss.xml" />
+
+    {datiStrutturati.map((dato) => <script type="application/ld+json" set:html={JSON.stringify(dato)} />)}
+
+    <script is:inline>
+      document.documentElement.classList.remove('no-js');
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a class="salto" href="#contenuto">Salta al contenuto</a>
+
+    <header class="border-b border-riga">
+      <div class="contenuto-largo flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-4">
+        <a href="/" class="font-serif text-lg font-semibold text-inchiostro no-underline">
+          Foglio Pratico
+        </a>
+        <nav aria-label="Navigazione principale">
+          <ul class="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+            {
+              NAV.map((voce) => (
+                <li>
+                  <a
+                    href={voce.href}
+                    class="text-inchiostro no-underline hover:underline"
+                    aria-current={percorsoAttuale === voce.href ? 'page' : undefined}
+                  >
+                    {voce.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenuto">
+      <slot />
+    </main>
+
+    <footer class="mt-16 border-t border-riga">
+      <div class="contenuto-largo grid gap-8 py-10 sm:grid-cols-3">
+        <div>
+          <p class="font-serif text-lg font-semibold">Foglio Pratico</p>
+          <p class="mt-2 max-w-xs text-sm text-tenue">{SITE.tagline}</p>
+        </div>
+        <nav aria-label="Formule">
+          <h2 class="etichetta">Formule</h2>
+          <ul class="mt-3 space-y-1 text-sm">
+            <li><a href="/formule/">Tutte le funzioni</a></li>
+            <li><a href="/formule/somma/">SOMMA</a></li>
+            <li><a href="/formule/se/">SE</a></li>
+            <li><a href="/formule/cerca.vert/">CERCA.VERT</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Il sito">
+          <h2 class="etichetta">Il sito</h2>
+          <ul class="mt-3 space-y-1 text-sm">
+            <li><a href="/guide/errori-comuni-excel/">Errori comuni</a></li>
+            <li><a href="/chi-siamo/">Chi siamo</a></li>
+            <li><a href="/contatti/">Contatti</a></li>
+            <li><a href="/accessibilita/">Accessibilità</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><a href="/cookie/">Cookie</a></li>
+            <li><a href="/rss.xml">RSS delle guide</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="contenuto-largo border-t border-riga py-4">
+        <p class="text-xs text-tenue">
+          © {new Date().getFullYear()} Foglio Pratico. Progetto editoriale indipendente. I nomi Excel e Fogli Google
+          appartengono ai rispettivi titolari.
+        </p>
+      </div>
+    </footer>
+
+    <p id="stato-copia" class="sr-only" role="status" aria-live="polite"></p>
+
+    <script>
+      const stato = document.getElementById('stato-copia');
+
+      document.addEventListener('click', async (evento) => {
+        const pulsante = (evento.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-copia]');
+        if (!pulsante) return;
+
+        const sorgente = document.getElementById(pulsante.dataset.copia ?? '');
+        if (!sorgente) return;
+
+        const testo = (sorgente.textContent ?? '').trim();
+        try {
+          await navigator.clipboard.writeText(testo);
+          pulsante.textContent = 'Copiato';
+          if (stato) stato.textContent = 'Formula copiata negli appunti.';
+        } catch {
+          const selezione = window.getSelection();
+          const intervallo = document.createRange();
+          intervallo.selectNodeContents(sorgente);
+          selezione?.removeAllRanges();
+          selezione?.addRange(intervallo);
+          pulsante.textContent = 'Testo selezionato';
+          if (stato) stato.textContent = 'Copia non disponibile: il testo della formula è selezionato, premi Ctrl+C.';
+        }
+
+        window.setTimeout(() => {
+          pulsante.textContent = 'Copia';
+        }, 2500);
+      });
+
+      const normalizza = (valore: string) =>
+        valore
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+
+      const campo = document.querySelector<HTMLInputElement>('[data-filtro]');
+      const voci = Array.from(document.querySelectorAll<HTMLElement>('[data-filtro-voce]'));
+      const vuoto = document.querySelector<HTMLElement>('[data-filtro-vuoto]');
+      const conteggio = document.querySelector<HTMLElement>('[data-filtro-conteggio]');
+
+      if (campo && voci.length > 0) {
+        const parametro = new URLSearchParams(window.location.search).get('q');
+        if (parametro) campo.value = parametro;
+
+        const filtra = () => {
+          const cerca = normalizza(campo.value.trim());
+          let visibili = 0;
+
+          for (const voce of voci) {
+            const chiave = normalizza(voce.dataset.cerca ?? voce.textContent ?? '');
+            const corrisponde = cerca === '' || chiave.includes(cerca);
+            voce.hidden = !corrisponde;
+            if (corrisponde) visibili += 1;
+          }
+
+          if (vuoto) vuoto.hidden = visibili !== 0;
+          if (conteggio) {
+            conteggio.textContent =
+              visibili === 1 ? '1 funzione trovata' : visibili + ' funzioni trovate';
+          }
+        };
+
+        campo.addEventListener('input', filtra);
+        filtra();
+      }
+    </script>
+  </body>
+</html>
