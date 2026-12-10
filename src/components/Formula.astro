@@ -1,0 +1,17 @@
+---
+interface Props {
+  codice: string;
+  etichetta?: string;
+  id?: string;
+}
+
+const { codice, etichetta = 'Formula', id = `formula-${Math.random().toString(36).slice(2, 9)}` } = Astro.props;
+---
+
+<figure class="my-4">
+  <figcaption class="etichetta mb-2">{etichetta}</figcaption>
+  <div class="formula">
+    <pre id={id} tabindex="0" aria-label={etichetta + ': ' + codice}><code>{codice}</code></pre>
+    <button type="button" class="pulsante-copia" data-copia={id}>Copia</button>
+  </div>
+</figure>

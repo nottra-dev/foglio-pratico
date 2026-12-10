@@ -1,0 +1,37 @@
+---
+import type { Tabella } from '../data/tipi';
+
+interface Props {
+  tabella: Tabella;
+}
+
+const { tabella } = Astro.props;
+---
+
+<div class="my-4 overflow-x-auto">
+  <table>
+    <caption class="mb-2 text-left text-sm text-tenue">{tabella.didascalia}</caption>
+    <thead>
+      <tr>
+        {tabella.intestazioni.map((intestazione) => <th scope="col">{intestazione}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        tabella.righe.map((riga) => (
+          <tr>
+            {riga.map((cella, indice) =>
+              indice === 0 ? (
+                <th scope="row" class="whitespace-nowrap">
+                  {cella}
+                </th>
+              ) : (
+                <td>{cella}</td>
+              )
+            )}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
