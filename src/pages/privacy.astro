@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Informativa privacy | Foglio Pratico"
+  description="Informativa sul trattamento dei dati personali di Foglio Pratico: nessun profilo, nessuna analisi, nessuna newsletter. Solo i dati tecnici dell'hosting."
+  breadcrumb={[{ nome: 'Privacy', path: '/privacy/' }]}
+>
+  <div class="contenuto py-10">
+    <header class="border-b border-riga pb-6">
+      <h1>Informativa privacy</h1>
+      <p class="mt-3 text-tenue">Ultimo aggiornamento: 10 dicembre 2026.</p>
+    </header>
+
+    <section aria-labelledby="titolare" class="mt-8">
+      <h2 id="titolare">Titolare del trattamento</h2>
+      <p class="mt-3">
+        Il titolare è il progetto editoriale <strong>Foglio Pratico</strong>, che pubblica e gestisce questo sito. Le
+        richieste si inviano dal <a href="/contatti/">modulo dei contatti</a>. Il sito non pubblica recapiti personali.
+      </p>
+    </section>
+
+    <section aria-labelledby="dati" class="mt-8">
+      <h2 id="dati">Quali dati trattiamo</h2>
+      <p class="mt-3">
+        La lettura delle pagine non richiede registrazione e non crea un profilo. Il sito non usa strumenti di analisi
+        statistica, non vende pubblicità e non ha una newsletter.
+      </p>
+      <ul class="mt-3 list-disc space-y-2 pl-5">
+        <li>
+          <strong>Dati tecnici di connessione.</strong> Il fornitore di hosting registra indirizzo IP, data e ora della
+          richiesta e tipo di browser nei log di servizio. Servono a far funzionare il sito e a difenderlo da abusi.
+        </li>
+        <li>
+          <strong>Messaggi dal modulo dei contatti.</strong> Il modulo raccoglie nome, tipo di richiesta e testo del
+          messaggio. I dati si usano solo per rispondere e non entrano in elenchi per comunicazioni commerciali.
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="base" class="mt-8">
+      <h2 id="base">Base giuridica e tempi</h2>
+      <p class="mt-3">
+        I log tecnici si trattano per il legittimo interesse a mantenere il sito sicuro e funzionante. I messaggi si
+        trattano per rispondere a una richiesta dell’utente. I messaggi si conservano per il tempo necessario a gestire
+        la richiesta e comunque non oltre 24 mesi.
+      </p>
+    </section>
+
+    <section aria-labelledby="destinatari" class="mt-8">
+      <h2 id="destinatari">Destinatari</h2>
+      <p class="mt-3">
+        I dati passano solo ai fornitori tecnici necessari: l’hosting del sito e, quando il modulo è attivo, il servizio
+        di invio dei moduli indicato nella pagina dei contatti. Non ci sono cessioni a terzi per fini commerciali.
+      </p>
+    </section>
+
+    <section aria-labelledby="diritti" class="mt-8">
+      <h2 id="diritti">I tuoi diritti</h2>
+      <p class="mt-3">
+        Puoi chiedere accesso, correzione o cancellazione dei dati che ti riguardano, e opporti al trattamento. Si scrive
+        dal <a href="/contatti/">modulo dei contatti</a>, indicando la richiesta. Puoi anche presentare reclamo al
+        Garante per la protezione dei dati personali.
+      </p>
+    </section>
+
+    <section aria-labelledby="cookie-privacy" class="mt-8">
+      <h2 id="cookie-privacy">Cookie</h2>
+      <p class="mt-3">
+        Il sito non installa cookie propri di profilazione. I dettagli sono nella pagina
+        <a href="/cookie/">cookie</a>.
+      </p>
+    </section>
+  </div>
+</Base>

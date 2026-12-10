@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Accessibilità | Foglio Pratico"
+  description="Dichiarazione di accessibilità di Foglio Pratico: obiettivo WCAG 2.2 livello AA, cosa è stato fatto, limiti noti e come segnalare un problema."
+  breadcrumb={[{ nome: 'Accessibilità', path: '/accessibilita/' }]}
+>
+  <div class="contenuto py-10">
+    <header class="border-b border-riga pb-6">
+      <h1>Accessibilità</h1>
+      <p class="mt-3 text-lg">
+        Il sito punta al livello AA delle linee guida WCAG 2.2. Questa pagina dice cosa abbiamo fatto, cosa manca e come
+        segnalare un problema.
+      </p>
+      <p class="mt-3 text-tenue">Ultimo aggiornamento: 10 dicembre 2026.</p>
+    </header>
+
+    <section aria-labelledby="fatto" class="mt-8">
+      <h2 id="fatto">Cosa abbiamo fatto</h2>
+      <ul class="mt-3 list-disc space-y-2 pl-5">
+        <li>Testi in nero su carta chiara, con contrasto verificato sopra il rapporto 4,5:1 per il testo normale.</li>
+        <li>Un solo titolo h1 per pagina e ordine dei titoli senza salti.</li>
+        <li>Link per saltare al contenuto, visibile appena riceve il focus da tastiera.</li>
+        <li>Contorno di focus visibile su ogni link, pulsante e campo del modulo.</li>
+        <li>Tabelle con intestazioni vere: <code>th</code> con <code>scope="col"</code> e <code>scope="row"</code>, e una didascalia.</li>
+        <li>Blocchi formula con etichetta accessibile e testo selezionabile; il pulsante copia ha un messaggio di stato letto dai lettori di schermo.</li>
+        <li>Nessuna animazione decorativa e nessun contenuto che si muove da solo.</li>
+        <li>Il sito funziona senza JavaScript: le pagine si leggono e i testi si possono selezionare. Senza JavaScript il pulsante copia resta nascosto.</li>
+        <li>Testi che si adattano fino al 200% di ingrandimento senza perdita di contenuto, e nessuno scorrimento orizzontale a 360 pixel di larghezza.</li>
+        <li>I caratteri sono quelli di sistema del dispositivo: nessun font scaricato dalla rete.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="limiti" class="mt-8">
+      <h2 id="limiti">Limiti noti</h2>
+      <ul class="mt-3 list-disc space-y-2 pl-5">
+        <li>
+          Le formule lunghe stanno in un blocco che va a capo: su schermi stretti una formula occupa due o tre righe.
+        </li>
+        <li>
+          Il modulo dei contatti è disattivato finché non è collegato il servizio di invio. Un modulo inattivo non
+          permette a nessuno, comprese le persone con disabilità, di inviare una richiesta.
+        </li>
+        <li>I test automatici con axe controllano la struttura, non la qualità della lettura con un lettore di schermo reale.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="segnalare" class="mt-8">
+      <h2 id="segnalare">Segnalare un problema</h2>
+      <p class="mt-3">
+        Se un contenuto non è raggiungibile con la tastiera, un contrasto non basta o un lettore di schermo legge male
+        una tabella, scrivilo dal <a href="/contatti/">modulo dei contatti</a>, scegliendo il tipo di richiesta
+        <em>Problema di accessibilità</em>. Indica la pagina e il passaggio. La segnalazione viene verificata e la pagina
+        corretta.
+      </p>
+    </section>
+
+    <section aria-labelledby="verifiche" class="mt-8">
+      <h2 id="verifiche">Come verifichiamo</h2>
+      <p class="mt-3">
+        Ogni build passa un controllo automatico con axe su tutte le pagine pubblicate: home, elenco delle formule, le
+        pagine funzione, la guida e le pagine legali. Il controllo deve dare zero violazioni. In più proviamo le pagine
+        a 390 e 1440 pixel di larghezza e con la sola tastiera.
+      </p>
+    </section>
+  </div>
+</Base>
